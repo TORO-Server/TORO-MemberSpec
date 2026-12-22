@@ -14,7 +14,7 @@ EXE = ROOT / ".lake" / "build" / "bin" / "memberspec"
 
 
 def run(cmd: list[str], cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, check=False)
+    return subprocess.run(cmd, cwd=cwd, text=True, encoding="utf-8",capture_output=True, check=False)
 
 
 def main() -> int:
