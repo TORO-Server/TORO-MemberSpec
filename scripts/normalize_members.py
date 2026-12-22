@@ -315,6 +315,12 @@ def emit_lean_module(
         "import MemberSpec.Theorems",
         "import MemberSpec.Verify",
         "",
+        # 442 メンバー規模の実データでは、by decide が Lean 既定の maxRecDepth (512) を超え、
+        # 4 定理中 3 件が "maximum recursion depth" で失敗した（不変条件の不成立ではない）。
+        # 100000 を指定した同一生成物は終了コード 0（約 15.6 秒）で検証を通過した。
+        # import は先頭でなければならないため、import 直後に置く。
+        "set_option maxRecDepth 100000",
+        "",
         f"namespace {namespace}",
         "open MemberSpec",
         "",
