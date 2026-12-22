@@ -1,0 +1,44 @@
+[
+  {
+    "id": "100000000000000001",
+    "name": "@everyone",
+    "position": 0,
+    "managed": false,
+    "permissions": "1049600"
+  },
+  {
+    "id": "100000000000000002",
+    "name": "BOT",
+    "position": 10,
+    "managed": false,
+    "permissions": "8"
+  },
+  {
+    "id": "100000000000000003",
+    "name": "Owner",
+    "position": 9,
+    "managed": false,
+    "permissions": "269485112"
+  },
+  {
+    "id": "100000000000000004",
+    "name": "Admin",
+    "position": 8,
+    "managed": false,
+    "permissions": "269485104"
+  },
+  {
+    "id": "100000000000000005",
+    "name": "Moderator",
+    "position": 7,
+    "managed": false,
+    "permissions": "1049600"
+  },
+  {
+    "id": "100000000000000006",
+    "name": "Member",
+    "position": 1,
+    "managed": false,
+    "permissions": "1049600"
+  }
+]

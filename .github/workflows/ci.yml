@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # elan (Lean version manager) v4.5.0, same pinned SHA-256 as TORO-RoleSpec
+      - name: Install elan
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Reject sorry/admit/axiom/native_decide
+        run: |
+          if grep -rnE '\b(sorry|admit|axiom|native_decide)\b' MemberSpec Main.lean; then
+            echo "Forbidden keyword found in Lean source"
+            exit 1
+          fi
+
+      - name: lake build
+        run: lake build
+
+      - name: Axiom audit
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/check_axioms.lean"
+          import MemberSpec
+          #print axioms MemberSpec.admin_bit_implies_can_view
+          #print axioms MemberSpec.admin_bit_subset_console_capable
+          #print axioms MemberSpec.no_admin_held_of_not_in_allowed
+          #print axioms MemberSpec.bot_role_excludes_humans
+          #print axioms MemberSpec.privileged_role_mem_iff
+          #print axioms MemberSpec.checkConsoleCapableExact_sound
+          #print axioms MemberSpec.checkAdminBitExact_sound
+          #print axioms MemberSpec.checkNoDisposedRegrant_sound
+          #print axioms MemberSpec.checkBotRoleStrictlyBots_sound
+          #print axioms MemberSpec.checkAll_sound
+          #print axioms MemberSpec.Synthetic.inv_console_capable_exact
+          #print axioms MemberSpec.Synthetic.inv_admin_bit_exact
+          #print axioms MemberSpec.Synthetic.inv_no_disposed_regrant
+          #print axioms MemberSpec.Synthetic.inv_bot_role_strictly_bots
+          #print axioms MemberSpec.Synthetic.fault_unknown_user_privileged_breaks_console
+          #print axioms MemberSpec.Synthetic.fault_unknown_user_admin_breaks_admin_bit
+          #print axioms MemberSpec.Synthetic.fault_human_bot_role_breaks_bot_strict
+          #print axioms MemberSpec.Synthetic.fault_disposed_regrant_breaks_no_disposed
+          EOF
+          out="$(lake env lean "$RUNNER_TEMP/check_axioms.lean")"
+          echo "$out"
+          if echo "$out" | grep -qE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'; then
+            echo "Unexpected axiom detected"
+            exit 1
+          fi
+
+      - name: Synthetic E2E verification
+        run: python3 scripts/test_synthetic.py

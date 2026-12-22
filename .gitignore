@@ -1,0 +1,6 @@
+/.lake
+/MemberSpec/LocalSnapshot.lean
+/*.local.json
+/local/
+__pycache__/
+*.pyc

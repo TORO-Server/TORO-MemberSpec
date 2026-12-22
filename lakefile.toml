@@ -1,0 +1,9 @@
+name = "memberspec"
+defaultTargets = ["MemberSpec", "memberspec"]
+
+[[lean_lib]]
+name = "MemberSpec"
+
+[[lean_exe]]
+name = "memberspec"
+root = "Main"

@@ -1,0 +1,91 @@
+[
+  {
+    "user": {
+      "id": "400000000000000001",
+      "username": "FakeOwner",
+      "global_name": "Fake Owner Display",
+      "discriminator": "0",
+      "avatar": null,
+      "bot": false
+    },
+    "nick": "OwnerNick",
+    "roles": ["100000000000000003"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  },
+  {
+    "user": {
+      "id": "400000000000000002",
+      "username": "FakeAdmin",
+      "global_name": "Fake Admin Display",
+      "discriminator": "0",
+      "avatar": null,
+      "bot": false
+    },
+    "nick": null,
+    "roles": ["100000000000000004"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  },
+  {
+    "user": {
+      "id": "400000000000000003",
+      "username": "FakeBot",
+      "global_name": null,
+      "discriminator": "1234",
+      "avatar": null,
+      "bot": true
+    },
+    "nick": null,
+    "roles": ["100000000000000002"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  },
+  {
+    "user": {
+      "id": "400000000000000004",
+      "username": "FakeModerator",
+      "global_name": null,
+      "discriminator": "0",
+      "avatar": null
+    },
+    "nick": null,
+    "roles": ["100000000000000005"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  },
+  {
+    "user": {
+      "id": "400000000000000005",
+      "username": "FakeDisposedUser",
+      "global_name": null,
+      "discriminator": "0",
+      "avatar": null,
+      "bot": false
+    },
+    "nick": null,
+    "roles": ["100000000000000006"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  },
+  {
+    "user": {
+      "id": "400000000000000006",
+      "username": "FakeGeneralMember",
+      "global_name": null,
+      "discriminator": "0",
+      "avatar": null,
+      "bot": false
+    },
+    "nick": null,
+    "roles": ["100000000000000006"],
+    "joined_at": "2026-01-01T00:00:00.000000+00:00",
+    "deaf": false,
+    "mute": false
+  }
+]

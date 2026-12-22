@@ -1,0 +1,32 @@
+[
+  {
+    "id": "200000000000000001",
+    "name": "console",
+    "type": 0,
+    "parent_id": null,
+    "permission_overwrites": [
+      { "id": "100000000000000001", "type": 0, "allow": "0", "deny": "1024" },
+      { "id": "100000000000000004", "type": 0, "allow": "1024", "deny": "0" }
+    ]
+  },
+  {
+    "id": "200000000000000002",
+    "name": "executive",
+    "type": 0,
+    "parent_id": null,
+    "permission_overwrites": [
+      { "id": "100000000000000001", "type": 0, "allow": "0", "deny": "1024" },
+      { "id": "100000000000000004", "type": 0, "allow": "1024", "deny": "0" },
+      { "id": "100000000000000003", "type": 0, "allow": "1024", "deny": "0" }
+    ]
+  },
+  {
+    "id": "200000000000000003",
+    "name": "general",
+    "type": 0,
+    "parent_id": null,
+    "permission_overwrites": [
+      { "id": "100000000000000001", "type": 0, "allow": "1024", "deny": "0" }
+    ]
+  }
+]
